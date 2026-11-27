@@ -1,0 +1,56 @@
+#include <stdio.h>
+
+int main()
+{
+    int n, i, onHand, reserved, net;
+    int min, max, minPos, maxPos;
+    int found = 0;
+
+    printf("Enter number of products: ");
+    scanf("%d", &n);
+
+    for(i = 1; i <= n; i++)
+    {
+        printf("Enter on-hand and reserved: ");
+        scanf("%d%d", &onHand, &reserved);
+
+        if(onHand < 0 || reserved < 0)
+        {
+            printf("Invalid product\n");
+            continue;
+        }
+
+        net = onHand - reserved;
+
+        if(found == 0)
+        {
+            min = max = net;
+            minPos = maxPos = i;
+            found = 1;
+        }
+        else
+        {
+            if(net < min)
+            {
+                min = net;
+                minPos = i;
+            }
+
+            if(net > max)
+            {
+                max = net;
+                maxPos = i;
+            }
+        }
+    }
+
+    if(found == 0)
+        printf("No valid products\n");
+    else
+    {
+        printf("Lowest stock = %d at position %d\n", min, minPos);
+        printf("Highest stock = %d at position %d\n", max, maxPos);
+    }
+
+    return 0;
+}

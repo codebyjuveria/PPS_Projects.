@@ -1,0 +1,47 @@
+#include <stdio.h>
+
+int updateStock(int stock, int change,
+                int *newStock, int *warnings)
+{
+    int tempStock, tempWarnings;
+
+    if(newStock == NULL || warnings == NULL)
+        return 0;
+
+    if(newStock == warnings)
+        return 0;
+
+    if(stock < 0 || stock + change < 0)
+        return 0;
+
+    tempStock = stock + change;
+
+    if(tempStock < 10)
+        tempWarnings = 1;
+    else
+        tempWarnings = 0;
+
+    *newStock = tempStock;
+    *warnings = tempWarnings;
+
+    return 1;
+}
+
+int main()
+{
+    int stock = 20;
+    int newStock = 0;
+    int warnings = 0;
+
+    if(updateStock(stock, -15, &newStock, &warnings))
+    {
+        printf("New Stock = %d\n", newStock);
+        printf("Warnings = %d\n", warnings);
+    }
+    else
+    {
+        printf("Update rejected\n");
+    }
+
+    return 0;
+}

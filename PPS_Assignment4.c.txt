@@ -1,0 +1,95 @@
+#include <stdio.h>
+#include <string.h>
+
+#define SIZE 32
+
+int readLine(char str[], int size)
+{
+    int ch;
+    size_t len;
+
+    if(fgets(str, size, stdin) == NULL)
+        return 0;
+
+    len = strlen(str);
+
+    if(len > 0 && str[len - 1] == '\n')
+    {
+        str[len - 1] = '\0';
+        return 1;
+    }
+
+    if(len == size - 1)
+    {
+        ch = getchar();
+
+        if(ch == '\n' || ch == EOF)
+            return 1;
+
+        while(ch != '\n' && ch != EOF)
+            ch = getchar();
+
+        return 0;
+    }
+
+    return 1;
+}
+
+int validSKU(char str[])
+{
+    char *p = strchr(str, '-');
+
+    if(p == NULL || p == str || *(p + 1) == '\0')
+        return 0;
+
+    if(strchr(p + 1, '-') != NULL)
+        return 0;
+
+    return 1;
+}
+
+int main()
+{
+    char sku[SIZE], other[SIZE];
+    char marker[SIZE], display[SIZE];
+
+    printf("Enter SKU: ");
+    if(!readLine(sku, SIZE) || !validSKU(sku))
+    {
+        printf("Invalid SKU\n");
+        return 0;
+    }
+
+    printf("Enter another SKU: ");
+    if(!readLine(other, SIZE) || !validSKU(other))
+    {
+        printf("Invalid SKU\n");
+        return 0;
+    }
+
+    if(strcmp(sku, other) == 0)
+        printf("SKUs are equal\n");
+    else
+        printf("SKUs are different\n");
+
+    printf("Enter batch marker: ");
+    if(!readLine(marker, SIZE))
+    {
+        printf("Marker too long\n");
+        return 0;
+    }
+
+    strcpy(display, sku);
+
+    if(strlen(display) + strlen(marker) < SIZE)
+        strcat(display, marker);
+    else
+    {
+        printf("Not enough buffer space\n");
+        return 0;
+    }
+
+    printf("Final SKU: %s\n", display);
+
+    return 0;
+}

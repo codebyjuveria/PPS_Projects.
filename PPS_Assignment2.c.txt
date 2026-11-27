@@ -1,0 +1,48 @@
+#include <stdio.h>
+
+int main()
+{
+    int n, i, onHand, reserved;
+    int days, delay, usable, order;
+    float price, totalCost = 0;
+
+    printf("Enter number of products: ");
+    scanf("%d", &n);
+
+    for(i = 1; i <= n; i++)
+    {
+        printf("Enter on-hand, reserved, days, delay and price: ");
+        scanf("%d%d%d%d%f", &onHand, &reserved,
+              &days, &delay, &price);
+
+        if(onHand < 0 || reserved < 0)
+        {
+            printf("Invalid product\n");
+            continue;
+        }
+
+        usable = onHand - reserved;
+        order = 0;
+
+        if(days < 2)
+        {
+            order = 0;
+        }
+        else if(usable < 10)
+        {
+            order = 10 - usable;
+
+            if(delay >= 3)
+                order = order + 5;
+        }
+
+        printf("Order quantity = %d\n", order);
+
+        if(price > 0)
+            totalCost = totalCost + order * price;
+    }
+
+    printf("Total cost = %.2f\n", totalCost);
+
+    return 0;
+}
